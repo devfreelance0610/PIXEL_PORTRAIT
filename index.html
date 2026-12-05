@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Living ASCII Portrait</title>
+  <meta name="description" content="An interactive, living pixel / ASCII portrait. Move, click and zoom." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>▚</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="stage" aria-label="Interactive ASCII portrait" role="img"></canvas>
+
+  <header class="hud hud-top">
+    <span class="brand">LIVING&nbsp;PORTRAIT</span>
+    <span class="status" id="status">decoding 0%</span>
+  </header>
+
+  <aside class="panel" id="panel" aria-label="Controls">
+    <button class="panel-toggle" id="panelToggle" aria-expanded="true" title="Toggle controls (C)">controls</button>
+    <div class="panel-body" id="panelBody">
+      <div class="row">
+        <label>style</label>
+        <div class="seg" id="modeSeg">
+          <button data-mode="ascii" class="on">ascii</button>
+          <button data-mode="pixel">pixel</button>
+          <button data-mode="dots">dots</button>
+        </div>
+      </div>
+      <div class="row">
+        <label for="density">detail</label>
+        <input id="density" type="range" min="60" max="260" step="2" value="150" />
+        <output id="densityOut">150</output>
+      </div>
+      <div class="row">
+        <label for="contrast">contrast</label>
+        <input id="contrast" type="range" min="0.6" max="2.4" step="0.05" value="1.35" />
+        <output id="contrastOut">1.35</output>
+      </div>
+      <div class="row">
+        <label for="edges">edges</label>
+        <input id="edges" type="range" min="0" max="2" step="0.05" value="0.9" />
+        <output id="edgesOut">0.90</output>
+      </div>
+      <div class="row">
+        <label for="life">alive</label>
+        <input id="life" type="range" min="0" max="1" step="0.05" value="0.6" />
+        <output id="lifeOut">0.60</output>
+      </div>
+      <div class="row">
+        <label>ink</label>
+        <div class="swatches" id="swatches">
+          <button data-tint="white" class="on" style="--c:#f2f2f2" title="white"></button>
+          <button data-tint="green" style="--c:#6dff9c" title="phosphor green"></button>
+          <button data-tint="amber" style="--c:#ffb347" title="amber"></button>
+          <button data-tint="ice" style="--c:#8fd3ff" title="ice"></button>
+          <button data-tint="rose" style="--c:#ff8fb1" title="rose"></button>
+          <button id="invert" class="invert" title="invert (I)">inv</button>
+        </div>
+      </div>
+      <div class="row actions">
+        <button id="replay" title="Replay intro (Space)">replay</button>
+        <button id="reset" title="Reset view (0)">reset view</button>
+        <button id="save" title="Save PNG (S)">save png</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="hud hud-bottom" id="hint">
+    <span>move to disturb</span><i>·</i><span>click for a shockwave</span><i>·</i><span>scroll / pinch to zoom</span><i>·</i><span>drag to pan</span>
+  </footer>
+
+  <noscript><p class="noscript">This portrait needs JavaScript enabled.</p></noscript>
+
+  <script src="js/portrait-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
